@@ -1,3 +1,60 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Palet mengikuti panduan SIAKAD; nilai mode gelap ada di .dark */
+@theme inline {
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-line: var(--line);
+  --color-brand: var(--brand);
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --ink: #1f3d30;
+    --muted: #4b6358;
+    --paper: #f6faf7;
+    --surface: #ffffff;
+    --line: #d9e5de;
+    --brand: var(--color-green-700);
+  }
+  .dark {
+    color-scheme: dark;
+    --ink: var(--color-slate-200);
+    --muted: var(--color-slate-400);
+    --paper: #0f1522;
+    --surface: #161e2e;
+    --line: #2b3547;
+    --brand: var(--color-green-400);
+  }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    @apply bg-paper text-ink antialiased;
+  }
+  :focus-visible {
+    outline: 3px solid var(--brand);
+    outline-offset: 3px;
+  }
+  .on-green :focus-visible {
+    outline-color: white;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    * {
+      transition: none !important;
+    }
+  }
+}

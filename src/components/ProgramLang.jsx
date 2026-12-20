@@ -12,132 +12,47 @@ import {
 import {
   FaBootstrap,
   FaProjectDiagram,
-  FaRegStar,
-  FaStar,
-  FaStarHalfAlt,
   FaVuejs,
 } from "react-icons/fa";
 import { FiFigma } from "react-icons/fi";
-import {
-  RiFileExcel2Fill,
-  RiFileWord2Fill,
-  RiTailwindCssFill,
-} from "react-icons/ri";
+import { RiTailwindCssFill } from "react-icons/ri";
 
-const ProgramLangComponent = (props) => {
-  const { lang, title, rating } = props;
-  let programLang = "";
-  let programTitle = title;
-  let programDesc = "";
-  switch (lang) {
-    case "html5":
-      programTitle = "HTML5";
-      programLang = <DiHtml5 className="w-16 h-16 text-orange-500" />;
-      programDesc = "Hypertext Markup Language 5";
-      break;
-    case "css3":
-      programTitle = "CSS3";
-      programLang = <DiCss3Full className="w-16 h-16 text-blue-700" />;
-      programDesc = "Cascading Style Sheets 3";
-      break;
-    case "js":
-      programTitle = "JavaScript";
-      programLang = <DiJavascript1 className="w-16 h-16 text-yellow-500" />;
-      programDesc = "JavaScript";
-      break;
-    case "php":
-      programTitle = "PHP";
-      programLang = <DiPhp className="w-16 h-16 text-blue-500" />;
-      programDesc = "Hypertext Preprocessor";
-      break;
-    case "laravel":
-      programTitle = "Laravel";
-      programLang = <DiLaravel className="w-16 h-16 text-orange-500" />;
-      programDesc = "PHP Framework";
-      break;
-    case "react":
-      programTitle = "React";
-      programLang = <DiReact className="w-16 h-16 text-blue-500" />;
-      programDesc = "JavaScript Library";
-      break;
-    case "dart":
-      programTitle = "Dart";
-      programLang = <DiDart className="w-16 h-16 text-blue-400" />;
-      programDesc = "Dart";
-      break;
-    case "tailwindcss":
-      programTitle = "TailwindCSS";
-      programLang = <RiTailwindCssFill className="w-16 h-16 text-sky-500" />;
-      programDesc = "TailwindCSS";
-      break;
-    case "vuejs":
-      programTitle = "VueJS";
-      programLang = <FaVuejs className="w-16 h-16 text-green-500" />;
-      programDesc = "VueJS";
-      break;
-    case "jquery":
-      programTitle = "jQuery";
-      programLang = <DiJqueryLogo className="w-16 h-16 text-blue-500" />;
-      programDesc = "Javascript Library";
-      break;
-    case "bootstrap":
-      programTitle = "Bootstrap";
-      programLang = <FaBootstrap className="w-16 h-16 text-blue-400" />;
-      programDesc = "Bootstrap";
-      break;
-    case "ubuntu-server":
-      programTitle = "Ubuntu Server";
-      programLang = <DiUbuntu className="w-16 h-16 text-red-400" />;
-      programDesc = "Ubuntu Server, CI/CD, Web Server";
-      break;
-    case "ms-excel":
-      programTitle = "Microsoft Excel";
-      programLang = <RiFileExcel2Fill className="w-16 h-16 text-green-700" />;
-      programDesc = "Microsoft Excel";
-      break;
-    case "ms-word":
-      programTitle = "Microsoft Word";
-      programLang = <RiFileWord2Fill className="w-16 h-16 text-blue-700" />;
-      programDesc = "Microsoft Word";
-      break;
-    case "figma":
-      programTitle = "Figma";
-      programLang = <FiFigma className="w-16 h-16 text-blue-400" />;
-      programDesc = "Figma";
-      break;
-    default:
-      programTitle = lang;
-      programLang = <FaProjectDiagram className="w-16 h-16 text-rose-400" />;
-      programDesc = lang;
-      break;
-  }
+const programs = {
+  html5: { title: "HTML5", Icon: DiHtml5, color: "text-orange-500" },
+  css3: { title: "CSS3", Icon: DiCss3Full, color: "text-blue-700 dark:text-blue-500" },
+  js: { title: "JavaScript", Icon: DiJavascript1, color: "text-yellow-500" },
+  php: { title: "PHP", Icon: DiPhp, color: "text-blue-500" },
+  laravel: { title: "Laravel", Icon: DiLaravel, color: "text-orange-500" },
+  react: { title: "React", Icon: DiReact, color: "text-blue-500" },
+  dart: { title: "Dart", Icon: DiDart, color: "text-blue-400" },
+  tailwindcss: {
+    title: "TailwindCSS",
+    Icon: RiTailwindCssFill,
+    color: "text-sky-500",
+  },
+  vuejs: { title: "VueJS", Icon: FaVuejs, color: "text-green-500" },
+  jquery: { title: "jQuery", Icon: DiJqueryLogo, color: "text-blue-500" },
+  bootstrap: { title: "Bootstrap", Icon: FaBootstrap, color: "text-blue-400" },
+  "ubuntu-server": {
+    title: "Ubuntu Server",
+    Icon: DiUbuntu,
+    color: "text-red-400",
+  },
+  figma: { title: "Figma", Icon: FiFigma, color: "text-blue-400" },
+};
 
-  const roundingRate = Math.floor(rating);
-  const star = [];
-  for (let i = 1; i <= 5; i++) {
-    let elem = <FaRegStar key={i} className="w-4 h-4 text-orange-500" />;
-    if (roundingRate >= 0) {
-      const realRoundRate = roundingRate > 5 ? 5 : roundingRate;
-      if (i <= realRoundRate) {
-        elem = <FaStar key={i} className="w-4 h-4 text-orange-500" />;
-      } else {
-        if (realRoundRate !== 5 && rating - roundingRate > 0) {
-          elem = <FaStarHalfAlt key={i} className="w-4 h-4 text-orange-500" />;
-        }
-      }
-    }
-    star.push(elem);
-  }
+const ProgramLangComponent = ({ lang }) => {
+  const { title, Icon, color } = programs[lang] ?? {
+    title: lang,
+    Icon: FaProjectDiagram,
+    color: "text-rose-400",
+  };
 
   return (
-    <div className="flex justify-start items-center border border-slate-300 rounded py-2 px-4 w-full lg:w-auto bg-slate-50">
-      {programLang}
-      <div className="flex flex-col justify-center items-start ml-2">
-        <p className="font-bold">{programTitle}</p>
-        <p className="text-sm mb-1 italic">{programDesc}</p>
-        <p className="flex text-sm gap-1">{star}</p>
-      </div>
-    </div>
+    <li className="flex items-center gap-3 max-[360px]:gap-2 max-[360px]:text-sm">
+      <Icon aria-hidden="true" className={`size-10 shrink-0 ${color}`} />
+      <span className="min-w-0 leading-tight font-semibold">{title}</span>
+    </li>
   );
 };
 

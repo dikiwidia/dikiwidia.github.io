@@ -8,12 +8,26 @@
       href="https://github.githubassets.com/images/icons/emoji/octocat.png"
     />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      // Terapkan tema sebelum halaman dirender agar tidak berkedip.
+      (() => {
+        let theme = null;
+        try {
+          theme = localStorage.getItem("portfolio-theme");
+        } catch {
+          // penyimpanan tidak tersedia; pakai tema sistem
+        }
+        const dark =
+          theme === "dark" ||
+          (theme !== "light" &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches);
+        document.documentElement.classList.toggle("dark", dark);
+      })();
+    </script>
     <title>Moch Diki Widianto</title>
     <meta
       name="description"
-      content="Halo semua, Selamat datang di situsweb portofolio sederhana ini,
-      Saya adalah seorang fullstack developer dari Rangkasbitung,
-      Banten, Indonesia 🇮🇩"
+      content="Fullstack developer di Rangkasbitung, Banten. Membangun sistem informasi, ERP, dan aplikasi mobile untuk kampus, perusahaan, dan pemerintah daerah."
     />
     <meta name="keywords" content="Moch Diki Widianto, Unilam, Rangkasbitung" />
     <meta name="author" content="Moch Diki Widianto" />
@@ -24,9 +38,7 @@
     <meta property="og:title" content="Moch Diki Widianto" />
     <meta
       property="og:description"
-      content="Halo semua, Selamat datang di situsweb portofolio sederhana ini,
-      Saya adalah seorang fullstack developer dari Rangkasbitung,
-      Banten, Indonesia 🇮🇩."
+      content="Fullstack developer di Rangkasbitung, Banten. Membangun sistem informasi, ERP, dan aplikasi mobile untuk kampus, perusahaan, dan pemerintah daerah."
     />
     <meta
       property="og:image"
@@ -41,9 +53,7 @@
     <meta name="twitter:title" content="Moch Diki Widianto" />
     <meta
       name="twitter:description"
-      content="Halo semua, Selamat datang di situsweb portofolio sederhana ini,
-      Saya adalah seorang fullstack developer dari Rangkasbitung,
-      Banten, Indonesia 🇮🇩."
+      content="Fullstack developer di Rangkasbitung, Banten. Membangun sistem informasi, ERP, dan aplikasi mobile untuk kampus, perusahaan, dan pemerintah daerah."
     />
     <meta
       name="twitter:image"
